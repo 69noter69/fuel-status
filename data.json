@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-13",
+ "updated": "2026-11-18",
  "sites": [
   {
    "site_id": "kyd",
@@ -200,6 +200,22 @@
    "in_tank": 180.54,
    "reserve": 320,
    "total": 500.54,
+   "price_per_liter": null,
+   "amount_baht": null,
+   "reported_by": "พี่ต้น"
+  },
+  {
+   "seq": 12,
+   "date": "2026-11-17",
+   "as_of": "2026-11-17",
+   "site_id": "kyd",
+   "site_name": "เขายายดา",
+   "kind": "ไฟดับ",
+   "detail": "18.03–18.57 น. (54 นาที) · ชั่วโมงเครื่องสะสม 2,567 ชม. 9 นาที",
+   "liters": -9.18,
+   "in_tank": 171.36,
+   "reserve": 320,
+   "total": 491.36,
    "price_per_liter": null,
    "amount_baht": null,
    "reported_by": "พี่ต้น"
