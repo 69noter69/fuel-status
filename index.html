@@ -152,15 +152,61 @@ td.d{white-space:nowrap}
   .lede{max-width:none}
 }
 @container (max-width:760px){
-  .board{grid-template-columns:minmax(0,1fr);grid-template-areas:"intro" "kyd" "kww" "depot" "maint" "log"}
-  .intro{flex-direction:column;align-items:stretch;gap:20px}
+  .board{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;grid-template-areas:"intro intro" "kyd kww" "depot depot" "maint maint" "log log"}
+  .intro{flex-direction:column;align-items:stretch;gap:4px;padding:0 0 2px}
   .intro>div:first-child,.intro>div:last-child{flex:none}
-  h1{font-size:34px}
-  .m .val{font-size:42px}
+  h1{font-size:21px;line-height:1.3}
+  h1 br{display:none}
+  .clock{margin-top:4px;flex-direction:row;flex-wrap:wrap;align-items:baseline;gap:0 10px}
+  .clock-time{font-size:19px}
+  .clock-date{font-size:12px;gap:6px}
+  .live{width:7px;height:7px}
+  .clock-sync{font-size:10.5px;flex-basis:100%}
+  .lede{display:none}
+  .sign{margin-top:2px;padding-top:5px;font-size:11px}
+  .card{padding:11px 12px;gap:5px;border-radius:14px}
+  .card .top{flex-direction:column;gap:3px}
+  .eyebrow{font-size:10.5px}
+  .chip{font-size:10px;padding:0 7px}
+  .name{font-size:16px;margin:0}
+  .deco{display:none}
+  .metrics{gap:5px}
+  .m{gap:0}
+  .m .lab{font-size:10.5px}
+  .m .val{font-size:28px}
+  .m .val small{font-size:11.5px;margin-left:3px}
+  .m.hours{padding:5px 9px;flex-direction:column;align-items:flex-start;gap:0;border-radius:9px}
+  .m.hours .lab{font-size:11px}
+  .m.hours .val{font-size:23px}
+  .bar{height:6px}
+  .legend{flex-direction:column;gap:0;font-size:10.5px;line-height:1.5}
+  .legend i{width:7px;height:7px;border-radius:2px}
+  .foot{display:none}
+  .depot{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:10px;row-gap:3px;align-items:center}
+  .depot .top{flex-direction:row;justify-content:flex-start;align-items:center;gap:8px;flex-wrap:wrap}
+  .depot .val{font-size:28px;margin-top:0}
+  .depot .val small{font-size:11.5px}
+  .depot .detail{font-size:11.5px;line-height:1.5}
+  .dillus{grid-column:2;grid-row:1 / span 4}
+  .dillus svg{width:62px;margin:0}
+  .flow{display:none}
+  .mgrid{grid-template-columns:auto minmax(0,1fr) minmax(0,9.5rem);gap:6px 10px}
+  .illus svg{width:46px}
+  .minfo{gap:1px}
+  .maint .period,.maint .next{font-size:10.5px;line-height:1.45}
+  .maint .who{font-size:19px}
+  .budget{grid-column:auto;padding:6px 9px;gap:0;border-radius:9px}
+  .budget .blab{font-size:10.5px}
+  .budget .bval{font-size:19px}
+  .budget .bval small{font-size:10.5px;margin-left:3px}
+  .budget .bsrc{font-size:10px}
+  .bbar{height:5px;margin-top:3px}
+  .bsplit{font-size:10px;margin-top:1px;gap:4px}
+  .maint .empty{font-size:10.5px;padding:4px 8px;border-radius:8px}
+  .c-log{margin-top:6px}
   .c-log .c-detail{display:none}
-  .mgrid{grid-template-columns:auto minmax(0,1fr)}
-  .budget{grid-column:1 / -1}
 }
+@media (max-width:760px){.wrap{padding-block:12px}}
 @media (prefers-reduced-motion:no-preference){
   .card{animation:rise .5s cubic-bezier(.2,.7,.2,1) both}
   .c-kww{animation-delay:.05s}.c-depot{animation-delay:.1s}.c-maint{animation-delay:.15s}.c-log{animation-delay:.2s}
