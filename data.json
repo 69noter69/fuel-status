@@ -292,14 +292,15 @@
    "site_id": "cti",
    "site_name": "ศูนย์ฯ จันทบุรี",
    "kind": "ซื้อ",
-   "detail": "ซื้อ 515.86 ล. ราคา 38.77 บาท/ล. รวม 20,000 บาท",
+   "detail": "ซื้อ 515.86 ล. เติมถังใหญ่ ราคา 38.77 บาท/ล. รวม 20,000 บาท",
    "liters": 515.86,
    "in_tank": null,
    "reserve": 1415.86,
    "total": 1415.86,
    "price_per_liter": 38.77,
    "amount_baht": 20000,
-   "reported_by": "noter"
+   "reported_by": "noter",
+   "stock_note": "ถังใหญ่ 1,415.86 ล."
   }
  ],
  "maintenance": {
