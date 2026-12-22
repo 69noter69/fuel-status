@@ -2,331 +2,272 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<title>สถานะน้ำมันเครื่องยนต์กำเนิดไฟฟ้า สปท.7</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>สถานะน้ำมันเครื่องยนต์กำเนิดไฟฟ้า สปท.7</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;600;700;800&family=Russo+One&display=swap">
 <style>
-/* Layout: title column left, two station cards side by side with maintenance under them, the depot as its own tall column on the right, history full width below. */
-:root{
-  --bg:#ffffff; --ink:#0f1f1e; --muted:#566866; --line:#e2eae9; --panel:#f4f8f7;
-  --station:#0d9488; --station-ink:#f0fdfa; --station-dim:#ccfbf1; --station-line:rgba(204,251,241,.35);
-  --depot:#475569; --depot-ink:#f8fafc; --depot-dim:#cbd5e1; --depot-line:rgba(203,213,225,.3);
-  --maint:#ea580c; --maint-ink:#fff7ed; --maint-dim:#ffedd5; --maint-line:rgba(255,237,213,.35); --maint-soft:#fed7aa;
-  --chip-out-bg:#fff1e6; --chip-out:#b4430a; --chip-buy-bg:#e2e8f0; --chip-buy:#334155; --chip-move-bg:#ccfbf1; --chip-move:#0f766e; --chip-open-bg:#eef2f1; --chip-open:#566866;
-  --font:'IBM Plex Sans Thai','Sukhumvit Set','Noto Sans Thai','Leelawadee UI',Tahoma,sans-serif;
-  --r-card:20px; --r-in:12px;
+/* Layout: same as the other drafts (header, two station consoles + depot console, history). Theme: villain transforming-robot look: gunmetal plates, violet edges, notched aggressive cuts. One dark look on purpose. */
+:root{ --bg:#07050d; --g1:rgba(140,60,255,.30); --g2:rgba(90,20,140,.35);
+  --plateA:#1a1626; --plateB:#0d0b14; --edge:linear-gradient(135deg,#b07cff,#5a4f6e 35%,#2b2536 60%,#8a2cff);
+  --ink:#efeaf9; --dim:#a79cbf; --faint:#6e6487; --rule:#2c2540;
+  --acc:#9b5cff; --acc2:#d0c6e6; --chrome:linear-gradient(180deg,#f4f0ff,#b9b0cc 45%,#6b6380 55%,#dcd5ea);
+  --hotBg:linear-gradient(180deg,#3a1663,#1a0a2e); --hotEdge:linear-gradient(135deg,#d7b8ff,#9b5cff 40%,#3a1663); --hot:#e7d6ff; --hotLab:#c9b0f2;
+  --barIn:linear-gradient(90deg,#6b2fd6,#c49bff); --barRes:linear-gradient(90deg,#5e5873,#d0c6e6);
+  --glow:0 0 22px rgba(155,92,255,.55); --depotNum:#c49bff; --upd:#9b5cff; --updInk:#fff;
+  --thead:#2a1f43; --theadInk:#d9c9fb; --badge:linear-gradient(170deg,#b07cff,#5a22b8); --badgeInk:#fff;
+  --cap:linear-gradient(90deg,#5a22b8,#9b5cff 60%,transparent);
+  --thai:'Kanit','Sukhumvit Set','Noto Sans Thai',Tahoma,sans-serif;
+  --robo:'Russo One','Kanit',Impact,sans-serif;
+  --poly:polygon(0 0,36% 0,40% 10px,60% 10px,64% 0,calc(100% - 20px) 0,100% 20px,100% 100%,20px 100%,0 calc(100% - 20px)); --polyIn:polygon(0 0,36% 0,40% 8px,60% 8px,64% 0,calc(100% - 19px) 0,100% 19px,100% 100%,19px 100%,0 calc(100% - 19px));
+  color-scheme:dark;
 }
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --bg:#0a1413; --ink:#e4efed; --muted:#93a8a5; --line:#1d2c2b; --panel:#101d1c;
-  --chip-out-bg:rgba(234,88,12,.18); --chip-out:#fdba74; --chip-buy-bg:rgba(148,163,184,.18); --chip-buy:#cbd5e1; --chip-move-bg:rgba(13,148,136,.22); --chip-move:#5eead4; --chip-open-bg:#1a2928; --chip-open:#93a8a5;
-  color-scheme:dark}}
-:root[data-theme="dark"]{
-  --bg:#0a1413; --ink:#e4efed; --muted:#93a8a5; --line:#1d2c2b; --panel:#101d1c;
-  --chip-out-bg:rgba(234,88,12,.18); --chip-out:#fdba74; --chip-buy-bg:rgba(148,163,184,.18); --chip-buy:#cbd5e1; --chip-move-bg:rgba(13,148,136,.22); --chip-move:#5eead4; --chip-open-bg:#1a2928; --chip-open:#93a8a5;
-  color-scheme:dark}
-
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 [hidden]{display:none!important}
-img{max-width:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
-.wrap{max-width:1360px;margin-inline:auto;padding-block:clamp(20px,4vw,48px);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));container-type:inline-size}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--thai);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(900px 480px at 0% -10%,var(--g1),transparent 65%),radial-gradient(900px 520px at 100% 0%,var(--g2),transparent 65%),
+  linear-gradient(115deg,transparent 0 48%,rgba(255,255,255,.025) 48% 52%,transparent 52%),
+  repeating-linear-gradient(135deg,rgba(255,255,255,.02) 0 2px,transparent 2px 14px)}
+.wrap{max-width:1400px;margin-inline:auto;padding-block:clamp(14px,3vw,36px);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));container-type:inline-size}
 .num{font-variant-numeric:tabular-nums}
-
-.board{display:grid;gap:14px;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr) minmax(0,1fr) minmax(0,.95fr);
-  grid-template-areas:"intro kyd kww depot" "intro maint maint depot" "log log log log"}
-.intro{grid-area:intro;display:flex;flex-direction:column;justify-content:space-between;gap:28px;padding:6px 12px 4px 0}
-.c-kyd{grid-area:kyd}.c-kww{grid-area:kww}.c-depot{grid-area:depot}.c-maint{grid-area:maint}.c-log{grid-area:log}
-
-h1{font-size:clamp(34px,3.6cqi,52px);line-height:1.15;font-weight:700;letter-spacing:-.015em;margin:0;text-wrap:balance}
-.total{margin-top:22px;display:flex;flex-direction:column;gap:2px}
-.total>span{font-size:14px;color:var(--muted)}
-.total b{font-size:clamp(26px,2.4cqi,34px);font-weight:600;line-height:1.2}
-.total b small{font-size:15px;font-weight:500;color:var(--muted);margin-left:4px}
-.clock{margin-top:22px;display:flex;flex-direction:column;gap:4px}
-.clock-time{font-size:clamp(34px,3.4cqi,46px);font-weight:600;line-height:1.1;letter-spacing:-.01em}
-.clock-date{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--muted)}
-.clock-sync{font-size:12.5px;color:var(--muted)}
-.live{width:9px;height:9px;border-radius:50%;background:var(--station);display:inline-block;flex:none;box-shadow:0 0 0 0 rgba(13,148,136,.5)}
-@media (prefers-reduced-motion:no-preference){.live{animation:pulse 2s ease-out infinite}@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(13,148,136,.55)}70%{box-shadow:0 0 0 8px rgba(13,148,136,0)}100%{box-shadow:0 0 0 0 rgba(13,148,136,0)}}}
-.lede{font-size:13.5px;color:var(--muted);margin:0;max-width:34ch;line-height:1.75}
-.sign{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-top:1px solid var(--line);padding-top:12px;margin-top:16px;font-size:13px}
-.sign strong{font-weight:700;letter-spacing:.04em}
-.sign span{color:var(--muted)}
-
-.card{position:relative;overflow:hidden;border-radius:var(--r-card);padding:clamp(18px,1.7cqi,24px);display:flex;flex-direction:column;gap:12px;min-width:0}
-.card .top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
-.eyebrow{font-size:13px;font-weight:500;letter-spacing:.01em}
-.chip{font-size:12px;border-radius:999px;padding:2px 10px;white-space:nowrap}
-.name{font-size:20px;font-weight:600;line-height:1.3;margin:-6px 0 0}
-.deco{position:absolute;right:-26px;bottom:-26px;width:132px;height:132px;opacity:.16;pointer-events:none}
-.deco *{fill:none;stroke:currentColor;stroke-width:2}
-
-.station{background:var(--station);color:var(--station-ink)}
-.station .eyebrow,.station .muted{color:var(--station-dim)}
-.station .chip{border:1px solid var(--station-line);color:var(--station-dim)}
-.metrics{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
-.m{display:flex;flex-direction:column;gap:2px;min-width:0}
-.m .lab{font-size:12.5px;color:var(--station-dim)}
-.m .val{font-size:clamp(40px,3.8cqi,52px);font-weight:700;line-height:1.05;letter-spacing:-.02em}
-.m .val small{font-size:15px;font-weight:500;margin-left:4px;letter-spacing:0}
-.m.hours{background:var(--station-ink);color:var(--station);border-radius:var(--r-in);padding:10px 14px;flex-direction:row;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.m.hours .lab{color:var(--station);font-weight:600;font-size:15px}
-.m.hours .val small{color:var(--station)}
-.bar{display:flex;height:10px;border-radius:999px;overflow:hidden;background:var(--station-line)}
-.bar i{display:block;height:100%}
-.bar .in{background:var(--station-ink)}
-.bar .res{background:var(--station-dim);opacity:.55}
-.legend{display:flex;justify-content:space-between;gap:12px;font-size:13px;flex-wrap:wrap}
-.legend span{display:inline-flex;align-items:center;gap:6px;color:var(--station-dim)}
-.legend b{color:var(--station-ink);font-weight:600}
-.legend i{width:9px;height:9px;border-radius:3px;background:var(--station-ink);display:inline-block}
-.legend .r i{background:var(--station-dim);opacity:.55}
-.foot{margin-top:auto;padding-top:10px;border-top:1px solid var(--station-line);font-size:12.5px;color:var(--station-dim)}
-
-.depot{background:var(--depot);color:var(--depot-ink)}
-.depot .eyebrow,.depot .muted{color:var(--depot-dim)}
-.depot .chip{border:1px solid var(--depot-line);color:var(--depot-dim)}
-.depot .val{font-size:clamp(44px,4.4cqi,60px);font-weight:700;line-height:1;letter-spacing:-.025em;margin-top:6px}
-.depot .val small{font-size:16px;font-weight:500;margin-left:4px;letter-spacing:0}
-.depot .detail{font-size:14px;line-height:1.7;margin:0}
-.dillus svg{width:clamp(120px,11cqi,150px);height:auto;display:block;margin-top:4px}
-.dillus .disc{fill:var(--depot-line)}
-.dillus .line *{fill:none;stroke:var(--depot-ink);stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
-.dillus .drum rect{fill:var(--depot)}
-.dillus .drop{fill:var(--depot-ink)}
-.flow{margin-top:auto;display:flex;flex-direction:column;gap:8px;padding-top:14px;border-top:1px solid var(--depot-line);font-size:13px}
-.flow .to{display:flex;align-items:center;gap:8px;font-weight:500}
-.flow .to svg{width:18px;height:18px;flex:none}
-.flow .to svg *{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-
-.maint{background:var(--maint);color:var(--maint-ink)}
-.maint .eyebrow,.maint .muted{color:var(--maint-dim)}
-.mgrid{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,15rem);gap:18px 22px;align-items:center}
-.illus svg{width:clamp(88px,8cqi,112px);height:auto;display:block}
-.illus .disc{fill:var(--maint-line)}
-.illus .gear *{fill:none;stroke:var(--maint-ink);stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
-.illus .wrench path{fill:var(--maint);stroke:var(--maint-ink);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
-.minfo{display:flex;flex-direction:column;gap:4px;min-width:0}
-.budget{background:var(--maint-ink);color:var(--maint);border-radius:var(--r-in);padding:12px 14px;display:flex;flex-direction:column;gap:2px}
-.budget .blab{font-size:13px;font-weight:600}
-.budget .bval{font-size:clamp(28px,2.6cqi,34px);font-weight:700;line-height:1.15;letter-spacing:-.015em}
-.budget .bval small{font-size:14px;font-weight:500;margin-left:4px;letter-spacing:0}
-.budget .bsrc{font-size:12.5px}
-.bbar{height:8px;border-radius:999px;background:var(--maint-soft);margin-top:8px;overflow:hidden}
-.bbar i{display:block;height:100%;width:0;background:var(--maint)}
-.bsplit{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;margin-top:4px;flex-wrap:wrap}
-.bsplit b{font-weight:700}
-.maint .row{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px}
-.maint .who{font-size:clamp(28px,2.8cqi,36px);font-weight:700;line-height:1.1}
-.maint .period{font-size:13px;color:var(--maint-dim)}
-.maint .next{font-size:13px;color:var(--maint-dim)}
-.maint .next b{color:var(--maint-ink);font-weight:600;white-space:nowrap}
-.maint .empty{font-size:13px;color:var(--maint-dim);border:1px dashed var(--maint-line);border-radius:var(--r-in);padding:10px 12px;margin:0}
-.mlist{list-style:none;margin:0;padding:0;display:grid}
-.mlist li{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:12px;padding:8px 0;border-top:1px solid var(--maint-line);font-size:13.5px}
-
-.c-log{background:var(--panel);border:1px solid var(--line);margin-top:10px}
-.c-log h2{font-size:18px;font-weight:600;margin:0}
-.c-log .note{font-size:13px;color:var(--muted);margin:-6px 0 0}
-.scroll{overflow:auto;max-height:28rem;border-radius:var(--r-in)}
+.hud{position:relative;padding:2px;min-width:0;background:var(--edge);clip-path:var(--poly)}
+.hud>.in{height:100%;position:relative;overflow:hidden;background:linear-gradient(165deg,var(--plateA),var(--plateB) 70%);clip-path:var(--polyIn);padding:clamp(16px,1.6cqi,22px)}
+.hud>.in::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(90deg,rgba(255,255,255,.05),transparent 30%),repeating-linear-gradient(90deg,transparent 0 46px,rgba(255,255,255,.035) 46px 47px)}
+.hud>.in>*{position:relative}
+.slash{display:inline-block;width:30px;height:8px;margin-left:10px;vertical-align:middle;font-size:0;background:var(--cap);clip-path:polygon(0 0,100% 0,85% 100%,0 100%)}
+.stripe{display:inline-block;width:50px;height:4px;background:var(--cap)}
+.head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;margin-bottom:16px}
+.brand{display:flex;align-items:center;gap:16px;min-width:0}
+.badge{flex:none;display:grid;place-items:center;width:62px;height:66px;background:var(--badge);color:var(--badgeInk);font-weight:800;font-size:15px;clip-path:polygon(50% 0,100% 30%,82% 100%,18% 100%,0 30%);box-shadow:inset 0 0 0 2px rgba(255,255,255,.4)}
+.titles{min-width:0}
+h1{margin:0;font-size:clamp(24px,2.6cqi,38px);line-height:1.15;font-weight:800;text-wrap:balance;
+  background:var(--chrome);-webkit-background-clip:text;background-clip:text;color:transparent}
+h1 em{font-style:normal;background:none;-webkit-background-clip:initial;color:var(--acc)}
+.sub{margin:6px 0 0;font-size:13px;color:var(--dim);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.clockbox .in{display:flex;flex-direction:column;justify-content:center;align-items:flex-end;padding:10px 20px}
+.live{display:inline-flex;align-items:center;gap:7px;font-family:var(--robo);font-size:11px;letter-spacing:.16em;color:var(--acc2)}
+.live i{width:8px;height:8px;background:var(--acc2);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+.clock-time{font-family:var(--robo);font-size:clamp(26px,2.5cqi,36px);line-height:1.1;letter-spacing:.03em}
+.clock-date{font-size:12.5px;color:var(--dim)}
+.clock-sync{font-size:11px;color:var(--faint)}
+.board{display:grid;gap:14px;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,.78fr);grid-template-areas:"kyd kww depot" "log log log"}
+.c-kyd{grid-area:kyd}.c-kww{grid-area:kww}.c-depot{grid-area:depot}.c-log{grid-area:log}
+.ctop{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin:calc(-1 * clamp(16px,1.6cqi,22px)) calc(-1 * clamp(16px,1.6cqi,22px)) 12px;padding:clamp(12px,1.3cqi,18px) clamp(16px,1.6cqi,22px) 10px;
+  background:linear-gradient(90deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border-bottom:2px solid var(--acc)}
+.eyebrow{font-size:12px;font-weight:500;letter-spacing:.04em;color:var(--dim);display:flex;align-items:center}
+.name{margin:0;font-size:24px;font-weight:800;line-height:1.2}
+.upd{font-size:11.5px;font-weight:600;color:var(--updInk);background:var(--upd);padding:2px 12px;white-space:nowrap;clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%)}
+.station .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:stretch}
+.bigcol{display:flex;flex-direction:column;gap:10px;min-width:0}
+.lab{font-size:12px;font-weight:500;color:var(--dim)}
+.big{display:flex;align-items:baseline;gap:8px;line-height:1}
+.big b{font-family:var(--robo);font-weight:400;font-size:clamp(36px,3.3cqi,54px);text-shadow:var(--glow)}
+.big small{font-size:15px;font-weight:600;color:var(--dim)}
+.gear{background:var(--hotEdge)}
+.gear>.in{background:var(--hotBg);padding:9px 13px}
+.gear>.in::before{background:linear-gradient(90deg,rgba(255,255,255,.12),transparent 50%)}
+.gear .lab{color:var(--hotLab);font-weight:600}
+.gear .hv{display:flex;align-items:baseline;gap:6px;line-height:1.05}
+.gear .hv b{font-family:var(--robo);font-weight:400;font-size:clamp(30px,2.8cqi,40px);color:var(--hot);text-shadow:0 0 14px rgba(255,255,255,.35)}
+.gear .hv small{font-size:13px;color:var(--hotLab)}
+.gear .rate{font-size:10.5px;color:var(--hotLab);opacity:.8}
+.rows{display:flex;flex-direction:column;gap:8px;min-width:0}
+.row{padding:1px;background:linear-gradient(90deg,rgba(255,255,255,.28),rgba(255,255,255,.06))}
+.row>.in{background:linear-gradient(90deg,rgba(255,255,255,.06),rgba(0,0,0,.25)),var(--plateB);padding:7px 11px}
+.row>.in::before{display:none}
+.row .rl{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.row .rl span{font-size:11.5px;font-weight:500;color:var(--dim)}
+.row .rl b{font-family:var(--robo);font-weight:400;font-size:17px;white-space:nowrap}
+.row .rl b small{font-family:var(--thai);font-size:11px;color:var(--dim);margin-left:3px}
+.seg{height:8px;margin-top:5px;background:rgba(255,255,255,.08);transform:skewX(-20deg);
+  -webkit-mask:repeating-linear-gradient(90deg,#000 0 9px,transparent 9px 12px);mask:repeating-linear-gradient(90deg,#000 0 9px,transparent 9px 12px)}
+.seg i{display:block;height:100%;width:0}
+.seg.blue i{background:var(--barIn)}
+.seg.red i{background:var(--barRes)}
+.row.info .rl b{font-family:var(--thai);font-weight:600;font-size:13.5px}
+.row.info .rl em{font-style:normal;font-size:11px;color:var(--dim);margin-left:6px}
+.depot>.in{display:flex;flex-direction:column;gap:10px}
+.depot .big b{color:var(--depotNum)}
+.depot .stock{font-size:14px;color:var(--acc2);font-weight:600}
+.buy{margin-top:auto}
+.buy .rl b{font-size:15px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;font-size:12.5px;margin-top:6px}
+.kv span{color:var(--dim)}
+.kv b{font-weight:600;text-align:right}
+.c-log{margin-top:6px}
+.c-log .ctop{display:block}
+.c-log h2{margin:0;font-size:20px;font-weight:800;display:flex;align-items:center}
+.c-log .note{margin:2px 0 10px;font-size:12.5px;color:var(--dim)}
+.scroll{overflow:auto;max-height:28rem}
 table{width:100%;border-collapse:collapse;font-size:13.5px}
-th{text-align:left;font-weight:500;color:var(--muted);padding:9px 10px;border-bottom:1px solid var(--line);white-space:nowrap;position:sticky;top:0;background:var(--panel)}
-td{padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{text-align:left;font-weight:600;font-size:12px;color:var(--theadInk);padding:8px 10px;white-space:nowrap;position:sticky;top:0;background:var(--thead)}
+td{padding:10px;border-bottom:1px solid var(--rule);vertical-align:top}
 td.r,th.r{text-align:right;white-space:nowrap}
-td.d{white-space:nowrap}
-.k{display:inline-block;padding:1px 10px;border-radius:999px;font-weight:500;white-space:nowrap;font-size:12.5px}
-.k-open{background:var(--chip-open-bg);color:var(--chip-open)}
-.k-out{background:var(--chip-out-bg);color:var(--chip-out)}
-.k-buy{background:var(--chip-buy-bg);color:var(--chip-buy)}
-.k-move{background:var(--chip-move-bg);color:var(--chip-move)}
-.err{color:var(--muted);font-size:14px}
-
-@container (max-width:1120px){
-  .board{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,.95fr);grid-template-areas:"intro intro intro" "kyd kww depot" "maint maint depot" "log log log"}
-  .intro{flex-direction:row;flex-wrap:wrap;align-items:flex-end;padding:0 0 8px}
-  .intro>div:first-child{flex:1 1 320px}
-  .intro>div:last-child{flex:1 1 280px}
-  .lede{max-width:none}
+td.d{white-space:nowrap;color:var(--dim)}
+td.v{font-family:var(--robo)}
+.k{display:inline-block;padding:1px 10px;font-weight:600;white-space:nowrap;font-size:12px;clip-path:polygon(6px 0,100% 0,calc(100% - 6px) 100%,0 100%)}
+.k-open{background:rgba(255,255,255,.1);color:var(--dim)}
+.k-out{background:var(--acc);color:#fff}
+.k-buy{background:#f5c542;color:#231a00}
+.k-move{background:var(--acc2);color:#0b0b12}
+.err{color:var(--dim)}
+.foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:14px;font-size:12px;color:var(--faint)}
+.foot b{color:var(--dim);font-weight:800}
+@container (max-width:1100px){
+  .board{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"kyd kww" "depot depot" "log log"}
+  .depot>.in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:8px 20px}
+  .depot .ctop{grid-column:1 / -1}
+  .buy{grid-column:2;grid-row:2;margin:0}
 }
-@container (max-width:760px){
-  .board{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;grid-template-areas:"intro intro" "kyd kww" "depot depot" "maint maint" "log log"}
-  .intro{flex-direction:column;align-items:stretch;gap:4px;padding:0 0 2px}
-  .intro>div:first-child,.intro>div:last-child{flex:none}
-  h1{font-size:21px;line-height:1.3}
-  h1 br{display:none}
-  .clock{margin-top:4px;flex-direction:row;flex-wrap:wrap;align-items:baseline;gap:0 10px}
-  .clock-time{font-size:19px}
-  .clock-date{font-size:12px;gap:6px}
-  .live{width:7px;height:7px}
-  .clock-sync{font-size:10.5px;flex-basis:100%}
-  .lede{display:none}
-  .sign{margin-top:2px;padding-top:5px;font-size:11px}
-  .card{padding:11px 12px;gap:5px;border-radius:14px}
-  .card .top{flex-direction:column;gap:3px}
-  .eyebrow{font-size:10.5px}
-  .chip{font-size:10px;padding:0 7px}
-  .name{font-size:16px;margin:0}
-  .deco{display:none}
-  .metrics{gap:5px}
-  .m{gap:0}
-  .m .lab{font-size:10.5px}
-  .m .val{font-size:28px}
-  .m .val small{font-size:11.5px;margin-left:3px}
-  .m.hours{padding:5px 9px;flex-direction:column;align-items:flex-start;gap:0;border-radius:9px}
-  .m.hours .lab{font-size:11px}
-  .m.hours .val{font-size:23px}
-  .bar{height:6px}
-  .legend{flex-direction:column;gap:0;font-size:10.5px;line-height:1.5}
-  .legend i{width:7px;height:7px;border-radius:2px}
-  .foot{display:none}
-  .depot{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:10px;row-gap:3px;align-items:center}
-  .depot .top{flex-direction:row;justify-content:flex-start;align-items:center;gap:8px;flex-wrap:wrap}
-  .depot .val{font-size:28px;margin-top:0}
-  .depot .val small{font-size:11.5px}
-  .depot .detail{font-size:11.5px;line-height:1.5}
-  .dillus{grid-column:2;grid-row:1 / span 4}
-  .dillus svg{width:62px;margin:0}
-  .flow{display:none}
-  .mgrid{grid-template-columns:auto minmax(0,1fr) minmax(0,9.5rem);gap:6px 10px}
-  .illus svg{width:46px}
-  .minfo{gap:1px}
-  .maint .period,.maint .next{font-size:10.5px;line-height:1.45}
-  .maint .who{font-size:19px}
-  .budget{grid-column:auto;padding:6px 9px;gap:0;border-radius:9px}
-  .budget .blab{font-size:10.5px}
-  .budget .bval{font-size:19px}
-  .budget .bval small{font-size:10.5px;margin-left:3px}
-  .budget .bsrc{font-size:10px}
-  .bbar{height:5px;margin-top:3px}
-  .bsplit{font-size:10px;margin-top:1px;gap:4px}
-  .maint .empty{font-size:10.5px;padding:4px 8px;border-radius:8px}
-  .c-log{margin-top:6px}
+@container (max-width:640px){
+  .head{gap:8px;margin-bottom:10px}
+  .badge{width:40px;height:43px;font-size:10.5px}
+  .brand{gap:9px}
+  h1{font-size:17px;line-height:1.25}
+  h1 em{display:block;white-space:nowrap}
+  .sub{display:none}
+  .clockbox .in{padding:5px 11px}
+  .live{font-size:8.5px;gap:5px}
+  .clock-time{font-size:18px}
+  .clock-date{font-size:9.5px}
+  .clock-sync{display:none}
+  .board{gap:7px}
+  .hud>.in{padding:9px 10px}
+  .ctop{flex-direction:column;gap:4px;margin:-9px -10px 6px;padding:8px 10px 6px}
+  .eyebrow{font-size:9.5px}
+  .slash{width:20px;height:6px;margin-left:6px}
+  .name{font-size:16px}
+  .upd{font-size:9.5px;padding:0 8px}
+  .station .grid{grid-template-columns:minmax(0,1fr);gap:6px}
+  .bigcol{gap:6px}
+  .lab{font-size:9.5px}
+  .big b{font-size:28px}
+  .big small{font-size:11px}
+  .gear>.in{padding:4px 9px}
+  .gear .hv b{font-size:23px}
+  .gear .hv small{font-size:10.5px}
+  .gear .rate{display:none}
+  .rows{gap:5px}
+  .row>.in{padding:4px 8px}
+  .row .rl span{font-size:9.5px}
+  .row .rl b{font-size:13px}
+  .row .rl b small{font-size:9px}
+  .seg{height:6px;margin-top:3px}
+  .row.info{display:none}
+  .depot>.in{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:2px 10px;align-items:center}
+  .depot .ctop{flex-direction:row;align-items:center;flex-wrap:wrap;gap:4px 8px}
+  .depot .stock{font-size:11px}
+  .buy .rl b{font-size:11.5px}
+  .kv{font-size:9.5px;gap:0 6px;margin-top:2px}
   .c-log .c-detail{display:none}
+  th,td{padding:8px 5px}
+  table{font-size:12.5px}
+  .foot{font-size:10.5px}
 }
-@media (max-width:760px){.wrap{padding-block:12px}}
+@media (max-width:640px){.wrap{padding-block:10px}}
 @media (prefers-reduced-motion:no-preference){
-  .card{animation:rise .5s cubic-bezier(.2,.7,.2,1) both}
-  .c-kww{animation-delay:.05s}.c-depot{animation-delay:.1s}.c-maint{animation-delay:.15s}.c-log{animation-delay:.2s}
-  @keyframes rise{from{transform:translateY(8px)}to{transform:none}}
+  .live i{animation:pulse 1.6s ease-in-out infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+  .seg i{transition:width 1s cubic-bezier(.2,.7,.2,1)}
 }
 </style>
 </head>
 <body>
-
 <div class="wrap">
+  <header class="head">
+    <div class="brand">
+      <div class="titles">
+        <h1>สถานะน้ำมัน <em>เครื่องยนต์กำเนิดไฟฟ้า</em></h1>
+        <p class="sub"><span class="stripe" aria-hidden="true"></span>สถานีเครื่องส่งเขายายดา · เขาวงเวียน · คลังน้ำมันศูนย์ฯ จันทบุรี · ปีงบประมาณ 2570</p>
+      </div>
+    </div>
+    <div class="hud clockbox"><div class="in">
+      <span class="live"><i aria-hidden="true"></i>LIVE</span>
+      <span class="clock-time num" id="clock-time">--:--:--</span>
+      <span class="clock-date" id="clock-date">—</span>
+      <span class="clock-sync" id="clock-sync">กำลังโหลดข้อมูล…</span>
+    </div></div>
+  </header>
+
   <div class="board">
-    <aside class="intro">
-      <div>
-        <h1>สถานะน้ำมัน<br>เครื่องยนต์กำเนิดไฟฟ้า</h1>
-        <div class="clock" aria-live="off">
-          <div class="clock-time num" id="clock-time">--:--:--</div>
-          <div class="clock-date"><i class="live" aria-hidden="true"></i><span id="clock-date">—</span></div>
-          <div class="clock-sync" id="clock-sync">กำลังโหลดข้อมูล…</div>
+    <article class="hud station c-kyd" data-site="kyd"><div class="in">
+      <div class="ctop">
+        <div><div class="eyebrow">สถานีเครื่องส่ง · ระยอง<span class="slash">///</span></div><h2 class="name">เขายายดา</h2></div>
+        <span class="upd">อัปเดต <span data-f="as_of">—</span></span>
+      </div>
+      <div class="grid">
+        <div class="bigcol">
+          <div><div class="lab">น้ำมันคงเหลือ</div><div class="big num"><b data-f="total">—</b><small>ลิตร</small></div></div>
+          <div class="hud gear"><div class="in">
+            <span class="lab">เดินเครื่องได้อีก</span>
+            <span class="hv num"><b>~<span data-f="hours">—</span></b><small>ชม.</small></span>
+            <span class="rate">คิดจาก <span data-f="rate">—</span> ลิตร/ชม.</span>
+          </div></div>
+        </div>
+        <div class="rows">
+          <div class="hud row"><div class="in"><div class="rl"><span>ในถังเครื่อง</span><b class="num"><span data-f="in_tank">—</span><small>ล.</small></b></div><div class="seg blue"><i data-bar="in"></i></div></div></div>
+          <div class="hud row"><div class="in"><div class="rl"><span>สำรองนอกถัง</span><b class="num"><span data-f="reserve">—</span><small>ล.</small></b></div><div class="seg red"><i data-bar="res"></i></div></div></div>
+          <div class="hud row info"><div class="in"><div class="rl"><span>ไฟดับล่าสุด</span><b class="num"><span data-f="out_date">—</span><em data-f="out_len"></em></b></div></div></div>
+          <div class="hud row info"><div class="in"><div class="rl"><span>ชั่วโมงเครื่อง</span><b class="num" data-f="engine">—</b></div></div></div>
         </div>
       </div>
-      <div>
-        <p class="lede">ยอดน้ำมันคงเหลือของสถานีเครื่องส่งเขายายดา เขาวงเวียน และคลังน้ำมันศูนย์ฯ จันทบุรี ปีงบประมาณ 2570 ยอดของสถานีคือน้ำมันในถังเครื่องรวมกับสำรองนอกถัง ตามรายงานล่าสุดของเจ้าหน้าที่ประจำสถานี</p>
-        <div class="sign"><strong>สปท.7</strong><span>สำนักงานประชาสัมพันธ์ที่ 7</span></div>
-      </div>
-    </aside>
+    </div></article>
 
-    <article class="card station c-kyd" data-site="kyd">
-      <svg class="deco" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52"/><circle cx="60" cy="60" r="34"/><path d="M60 38c9 12 14 20 14 27a14 14 0 0 1-28 0c0-7 5-15 14-27z"/></svg>
-      <div class="top"><span class="eyebrow">สถานีเครื่องส่ง · ระยอง</span><span class="chip">อัปเดต <span data-f="as_of">—</span></span></div>
-      <h2 class="name">เขายายดา</h2>
-      <div class="metrics">
-        <div class="m"><span class="lab">น้ำมันคงเหลือ</span><span class="val num"><span data-f="total">—</span><small>ลิตร</small></span></div>
-        <div class="m hours"><span class="lab">เดินเครื่องได้อีก</span><span class="val num">~<span data-f="hours">—</span><small>ชม.</small></span></div>
+    <article class="hud station c-kww" data-site="kww"><div class="in">
+      <div class="ctop">
+        <div><div class="eyebrow">สถานีเครื่องส่ง · ตราด<span class="slash">///</span></div><h2 class="name">เขาวงเวียน</h2></div>
+        <span class="upd">อัปเดต <span data-f="as_of">—</span></span>
       </div>
-      <div class="bar" aria-hidden="true"><i class="in"></i><i class="res"></i></div>
-      <div class="legend num"><span><i></i>ในถังเครื่อง <b data-f="in_tank">—</b> ล.</span><span class="r"><i></i>สำรองนอกถัง <b data-f="reserve">—</b> ล.</span></div>
-      <p class="foot">ชั่วโมงคิดจากยอดรวม ÷ อัตรากินน้ำมัน <span data-f="rate">—</span> ลิตร/ชม. ถ้าไฟดับต่อเนื่อง</p>
-    </article>
-
-    <article class="card station c-kww" data-site="kww">
-      <svg class="deco" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52"/><circle cx="60" cy="60" r="34"/><path d="M60 38c9 12 14 20 14 27a14 14 0 0 1-28 0c0-7 5-15 14-27z"/></svg>
-      <div class="top"><span class="eyebrow">สถานีเครื่องส่ง · ตราด</span><span class="chip">อัปเดต <span data-f="as_of">—</span></span></div>
-      <h2 class="name">เขาวงเวียน</h2>
-      <div class="metrics">
-        <div class="m"><span class="lab">น้ำมันคงเหลือ</span><span class="val num"><span data-f="total">—</span><small>ลิตร</small></span></div>
-        <div class="m hours"><span class="lab">เดินเครื่องได้อีก</span><span class="val num">~<span data-f="hours">—</span><small>ชม.</small></span></div>
-      </div>
-      <div class="bar" aria-hidden="true"><i class="in"></i><i class="res"></i></div>
-      <div class="legend num"><span><i></i>ในถังเครื่อง <b data-f="in_tank">—</b> ล.</span><span class="r"><i></i>สำรองนอกถัง <b data-f="reserve">—</b> ล.</span></div>
-      <p class="foot">ชั่วโมงคิดจากยอดรวม ÷ อัตรากินน้ำมัน <span data-f="rate">—</span> ลิตร/ชม. ถ้าไฟดับต่อเนื่อง</p>
-    </article>
-
-    <article class="card depot c-depot" data-site="cti">
-            <div class="top"><span class="eyebrow">คลังน้ำมัน · จันทบุรี</span><span class="chip">อัปเดต <span data-f="as_of">—</span></span></div>
-      <h2 class="name">ศูนย์ฯ จันทบุรี</h2>
-      <div class="val num"><span data-f="total">—</span><small>ลิตร</small></div>
-      <p class="detail" data-f="detail">—</p>
-      <div class="dillus" aria-hidden="true">
-        <svg viewBox="0 0 120 120">
-          <circle class="disc" cx="60" cy="60" r="58"/>
-          <g class="line">
-            <path d="M20 25c-11 3-13 19-5 28"/>
-            <path d="M20 18h33q8 0 8 8v4h-41z"/>
-            <path d="M27 30q0 16 18 16h8v-16"/>
-            <path d="M35 30q2 9 10 10"/>
-            <path d="M61 25h14l10 12"/>
-          </g>
-          <path class="drop" d="M86 42c3 4 4.5 6.5 4.5 8.5a4.5 4.5 0 0 1-9 0c0-2 1.5-4.5 4.5-8.5z"/>
-          <g class="line drum">
-            <rect x="56" y="62" width="48" height="42" rx="7"/>
-            <path d="M56 76h48M56 90h48"/>
-            <path d="M80 62v-4h10v4"/>
-          </g>
-        </svg>
-      </div>
-      <div class="flow">
-        <span class="muted">ซื้อเข้าคลัง</span>
-        <span class="to"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>สถานีเขายายดา · ระยอง</span>
-        <span class="to"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>สถานีเขาวงเวียน · ตราด</span>
-      </div>
-    </article>
-
-    <article class="card maint c-maint">
-      <div class="top"><span class="eyebrow">ซ่อมบำรุงเครื่องยนต์กำเนิดไฟฟ้า · สลับปีละสถานี</span></div>
-      <div class="mgrid">
-        <div class="illus" aria-hidden="true">
-          <svg viewBox="0 0 120 120">
-            <circle class="disc" cx="60" cy="60" r="58"/>
-            <g class="gear" transform="translate(38 10) scale(3.1)"><path d="M10.325 4.317c.426 -1.756 2.924 -1.756 3.35 0a1.724 1.724 0 0 0 2.573 1.066c1.543 -.94 3.31 .826 2.37 2.37a1.724 1.724 0 0 0 1.065 2.572c1.756 .426 1.756 2.924 0 3.35a1.724 1.724 0 0 0 -1.066 2.573c.94 1.543 -.826 3.31 -2.37 2.37a1.724 1.724 0 0 0 -2.572 1.065c-.426 1.756 -2.924 1.756 -3.35 0a1.724 1.724 0 0 0 -2.573 -1.066c-1.543 .94 -3.31 -.826 -2.37 -2.37a1.724 1.724 0 0 0 -1.065 -2.572c-1.756 -.426 -1.756 -2.924 0 -3.35a1.724 1.724 0 0 0 1.066 -2.573c-.94 -1.543 .826 -3.31 2.37 -2.37c1 .608 2.296 .07 2.572 -1.065z"/><circle cx="12" cy="12" r="3"/></g>
-            <g class="wrench" transform="translate(8 40) scale(3.2)"><path d="M7 10h3v-3l-3.5 -3.5a6 6 0 0 1 8 8l6 6a2 2 0 0 1 -3 3l-6 -6a6 6 0 0 1 -8 -8l3.5 3.5"/></g>
-          </svg>
+      <div class="grid">
+        <div class="bigcol">
+          <div><div class="lab">น้ำมันคงเหลือ</div><div class="big num"><b data-f="total">—</b><small>ลิตร</small></div></div>
+          <div class="hud gear"><div class="in">
+            <span class="lab">เดินเครื่องได้อีก</span>
+            <span class="hv num"><b>~<span data-f="hours">—</span></b><small>ชม.</small></span>
+            <span class="rate">คิดจาก <span data-f="rate">—</span> ลิตร/ชม.</span>
+          </div></div>
         </div>
-        <div class="minfo">
-          <div class="period">รอบปีงบประมาณ <span data-m="fy">—</span> (<span data-m="period">—</span>)</div>
-          <div class="who" data-m="station">—</div>
-          <div class="next">ปีงบประมาณ <span data-m="next_fy">—</span> ถึงรอบ <b data-m="next_station">—</b></div>
-        </div>
-        <div class="budget">
-          <div class="blab">งบประมาณซ่อมบำรุง</div>
-          <div class="bval num"><span data-m="budget">—</span><small>บาท</small></div>
-          <div class="bsrc">จาก <span data-m="budget_source">—</span></div>
-          <div class="bbar" aria-hidden="true"><i></i></div>
-          <div class="bsplit num"><span>ใช้ไป <b data-m="used">—</b></span><span>คงเหลือ <b data-m="left">—</b></span></div>
+        <div class="rows">
+          <div class="hud row"><div class="in"><div class="rl"><span>ในถังเครื่อง</span><b class="num"><span data-f="in_tank">—</span><small>ล.</small></b></div><div class="seg blue"><i data-bar="in"></i></div></div></div>
+          <div class="hud row"><div class="in"><div class="rl"><span>สำรองนอกถัง</span><b class="num"><span data-f="reserve">—</span><small>ล.</small></b></div><div class="seg red"><i data-bar="res"></i></div></div></div>
+          <div class="hud row info"><div class="in"><div class="rl"><span>ไฟดับล่าสุด</span><b class="num"><span data-f="out_date">—</span><em data-f="out_len"></em></b></div></div></div>
+          <div class="hud row info"><div class="in"><div class="rl"><span>ชั่วโมงเครื่อง</span><b class="num" data-f="engine">—</b></div></div></div>
         </div>
       </div>
-      <ul class="mlist" hidden></ul>
-      <p class="empty" hidden>ยังไม่มีรายการซ่อมบำรุงในรอบนี้</p>
-    </article>
+    </div></article>
 
-    <section class="card c-log">
-      <h2>ประวัติรายการน้ำมัน</h2>
-      <p class="note">ตั้งแต่ 1 ต.ค. 69 ล่าสุดอยู่บนสุด ยอดคงเหลือคือยอดของสถานที่นั้นหลังรายการ</p>
+    <article class="hud depot c-depot" data-site="cti"><div class="in">
+      <div class="ctop">
+        <div><div class="eyebrow">คลังน้ำมัน · จันทบุรี<span class="slash">///</span></div><h2 class="name">ศูนย์ฯ จันทบุรี</h2></div>
+        <span class="upd">อัปเดต <span data-f="as_of">—</span></span>
+      </div>
+      <div><div class="lab">น้ำมันในคลัง</div><div class="big num"><b data-f="total">—</b><small>ลิตร</small></div><div class="stock" data-f="stock">—</div></div>
+      <div class="hud row buy"><div class="in">
+        <div class="rl"><span>ซื้อเข้าคลังล่าสุด</span><b class="num" data-f="buy_date">—</b></div>
+        <div class="kv num">
+          <span>จำนวน</span><b><span data-f="buy_l">—</span> ล.</b>
+          <span>ราคาต่อลิตร</span><b><span data-f="buy_p">—</span> บาท</b>
+          <span>รวม</span><b><span data-f="buy_t">—</span> บาท</b>
+        </div>
+      </div></div>
+    </div></article>
+
+    <section class="hud c-log"><div class="in">
+      <div class="ctop"><h2>ประวัติรายการน้ำมัน<span class="slash">///</span></h2>
+      <p class="note">ตั้งแต่ 1 ต.ค. 69 ล่าสุดอยู่บนสุด ยอดคงเหลือคือยอดของสถานที่นั้นหลังรายการ</p></div>
       <div class="scroll">
         <table>
           <thead><tr><th>วันที่</th><th>สถานที่</th><th>รายการ</th><th class="c-detail">รายละเอียด</th><th class="r">ใช้ / รับ (ลิตร)</th><th class="r">คงเหลือ (ลิตร)</th><th class="r c-detail">ราคา (บาท)</th></tr></thead>
           <tbody id="log-body"></tbody>
         </table>
       </div>
-    </section>
+    </div></section>
   </div>
+
+  <footer class="foot"><b>สปท.7</b><span>สำนักงานประชาสัมพันธ์ที่ 7</span></footer>
 </div>
 
 <script>
@@ -334,54 +275,44 @@ td.d{white-space:nowrap}
   const TH_M = ['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
   const blank = (v) => v === null || v === undefined || v === '';
   const fmt = (v, d = 2) => blank(v) ? '—' : Number(v).toLocaleString('en-US', {maximumFractionDigits: d});
+  const fmt2 = (v) => blank(v) ? '—' : Number(v).toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2});
   const signed = (v) => blank(v) ? '—' : (Number(v) > 0 ? '+' : Number(v) < 0 ? '−' : '') + fmt(Math.abs(Number(v)));
   const thDate = (s) => {
     const [y, m, d] = String(s || '').slice(0, 10).split('-').map(Number);
     return y && m && d ? `${d} ${TH_M[m - 1]} ${String(y + 543).slice(-2)}` : '—';
   };
   const kindClass = (k) => k === 'ยอดตั้งต้น' ? 'k-open' : k === 'ไฟดับ' ? 'k-out' : k === 'ซื้อ' ? 'k-buy' : 'k-move';
+  const latest = (rows) => rows.slice().sort((a, b) => b.seq - a.seq)[0];
 
   function render(data) {
     const log = Array.isArray(data.log) ? data.log : [];
     const sites = Array.isArray(data.sites) ? data.sites : [];
-    let grand = 0;
     sites.forEach((s) => {
-      const r = log.filter((x) => x.site_id === s.site_id).sort((a, b) => b.seq - a.seq)[0] || {};
+      const mine = log.filter((x) => x.site_id === s.site_id);
+      const r = latest(mine) || {};
       const total = blank(r.total) ? null : Number(r.total);
-      if (total !== null) grand += total;
       const hours = total !== null && s.burn_rate_lph ? Math.round(total / Number(s.burn_rate_lph)) : null;
-      const vals = {as_of: thDate(r.as_of), total: fmt(total), hours: blank(hours) ? '—' : fmt(hours, 0), in_tank: fmt(r.in_tank), reserve: fmt(r.reserve), rate: fmt(s.burn_rate_lph), detail: !blank(r.stock_note) ? String(r.stock_note) : blank(r.detail) ? '—' : String(r.detail)};
+      const out = latest(mine.filter((x) => x.kind === 'ไฟดับ'));
+      const outLen = out && /\(([^)]+)\)/.exec(out.detail || '');
+      const engRow = latest(mine.filter((x) => /ชั่วโมงเครื่องสะสม/.test(x.detail || '')));
+      const eng = engRow && /ชั่วโมงเครื่องสะสม\s*([\d,]+\s*ชม\.\s*\d+\s*นาที)/.exec(engRow.detail);
+      const buy = latest(mine.filter((x) => x.kind === 'ซื้อ'));
+      const vals = {
+        as_of: thDate(r.as_of), total: fmt(total), hours: blank(hours) ? '—' : fmt(hours, 0),
+        in_tank: fmt(r.in_tank), reserve: fmt(r.reserve), rate: fmt(s.burn_rate_lph),
+        out_date: out ? thDate(out.date) : 'ยังไม่มีรายงาน', out_len: outLen ? outLen[1] : '',
+        engine: eng ? eng[1].replace(/นาที$/, 'น.') : '—',
+        stock: !blank(r.stock_note) ? String(r.stock_note) : (blank(r.detail) ? '' : String(r.detail)),
+        buy_date: buy ? thDate(buy.date) : '—', buy_l: buy ? fmt2(buy.liters) : '—',
+        buy_p: buy ? fmt2(buy.price_per_liter) : '—', buy_t: buy ? fmt(buy.amount_baht) : '—'
+      };
       document.querySelectorAll(`[data-site="${s.site_id}"]`).forEach((card) => {
         card.querySelectorAll('[data-f]').forEach((el) => { el.textContent = vals[el.dataset.f] ?? '—'; });
-        const bin = card.querySelector('.bar .in'), bres = card.querySelector('.bar .res');
-        if (bin && bres && total) {
-          bin.style.width = `${100 * (Number(r.in_tank) || 0) / total}%`;
-          bres.style.width = `${100 * (Number(r.reserve) || 0) / total}%`;
-        }
+        const pct = (v) => total ? `${Math.min(100, 100 * (Number(v) || 0) / total)}%` : '0';
+        card.querySelectorAll('[data-bar="in"]').forEach((el) => { el.style.width = pct(r.in_tank); });
+        card.querySelectorAll('[data-bar="res"]').forEach((el) => { el.style.width = pct(r.reserve); });
       });
     });
-    document.querySelectorAll('[data-k="grand"]').forEach((el) => { el.textContent = fmt(Math.round(grand * 100) / 100); });
-
-    const m = data.maintenance || {};
-    const cyc = Array.isArray(m.cycle) ? m.cycle : [];
-    const cur = cyc.find((c) => c.current) || {};
-    const nxt = cyc.find((c) => !c.current) || {};
-    const allItems = Array.isArray(m.items) ? m.items : [];
-    const used = allItems.filter((it) => String(it.fy) === String(cur.fy)).reduce((t, it) => t + (Number(it.cost) || 0), 0);
-    const budget = blank(cur.budget) ? null : Number(cur.budget);
-    const mv = {fy: cur.fy, period: cur.period, station: cur.station, next_fy: nxt.fy, next_station: nxt.station,
-      budget: budget === null ? null : fmt(budget), budget_source: cur.budget_source, used: fmt(used), left: budget === null ? null : fmt(budget - used)};
-    document.querySelectorAll('.bbar i').forEach((el) => { el.style.width = budget ? `${Math.min(100, 100 * used / budget)}%` : '0'; });
-    document.querySelectorAll('[data-m]').forEach((el) => { const v = mv[el.dataset.m]; el.textContent = blank(v) ? '—' : String(v); });
-    const items = allItems.filter((it) => String(it.fy) === String(cur.fy)).sort((a, b) => String(b.date).localeCompare(String(a.date)));
-    const ul = document.querySelector('.mlist'), empty = document.querySelector('.maint .empty');
-    ul.replaceChildren(...items.map((it) => {
-      const li = document.createElement('li');
-      [thDate(it.date), String(it.item ?? '—'), String(it.status ?? ''), blank(it.cost) ? '—' : `${fmt(it.cost)} บาท`].forEach((t) => { const s = document.createElement('span'); s.textContent = t; li.append(s); });
-      return li;
-    }));
-    ul.hidden = items.length === 0;
-    empty.hidden = items.length > 0;
 
     const tb = document.getElementById('log-body');
     tb.replaceChildren(...[...log].sort((a, b) => b.seq - a.seq).map((r) => {
@@ -392,23 +323,21 @@ td.d{white-space:nowrap}
       const kc = td('');
       const chip = document.createElement('span'); chip.className = `k ${kindClass(r.kind)}`; chip.textContent = String(r.kind ?? '—'); kc.append(chip);
       td(blank(r.detail) ? '—' : String(r.detail), 'c-detail');
-      td(signed(r.liters), 'r num');
-      td(fmt(r.total), 'r num');
+      td(signed(r.liters), 'r num v');
+      td(fmt(r.total), 'r num v');
       td(fmt(r.amount_baht), 'r num c-detail');
       return tr;
     }));
   }
 
   const TZ = 'Asia/Bangkok';
-  const tickClock = () => {
+  const tick = () => {
     const now = new Date();
-    const t = document.getElementById('clock-time');
-    const d = document.getElementById('clock-date');
+    const t = document.getElementById('clock-time'), d = document.getElementById('clock-date');
     if (t) t.textContent = now.toLocaleTimeString('th-TH', {timeZone: TZ, hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false});
     if (d) d.textContent = now.toLocaleDateString('th-TH', {timeZone: TZ, weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'});
   };
-  tickClock();
-  setInterval(tickClock, 1000);
+  tick(); setInterval(tick, 1000);
 
   const showError = () => {
     const tb = document.getElementById('log-body');
@@ -417,23 +346,18 @@ td.d{white-space:nowrap}
     td.colSpan = 7; td.className = 'err'; td.textContent = 'โหลดข้อมูลไม่สำเร็จ ลองรีเฟรชหน้าอีกครั้ง';
     tr.append(td); tb.replaceChildren(tr);
   };
+  const setSync = (txt) => { const s = document.getElementById('clock-sync'); if (s) s.textContent = txt; };
   const load = () => fetch('data.json', {cache: 'no-store'})
     .then((res) => { if (!res.ok) throw new Error(res.status); return res.json(); })
     .then((data) => {
       render(data);
-      const s = document.getElementById('clock-sync');
-      if (s) s.textContent = `ดึงข้อมูลล่าสุดเมื่อ ${new Date().toLocaleTimeString('th-TH', {timeZone: TZ, hour: '2-digit', minute: '2-digit', hour12: false})} น. · รีเฟรชเองทุก 5 นาที`;
+      setSync(`ดึงข้อมูลเมื่อ ${new Date().toLocaleTimeString('th-TH', {timeZone: TZ, hour: '2-digit', minute: '2-digit', hour12: false})} น. · รีเฟรชเองทุก 5 นาที`);
     })
-    .catch(() => {
-      showError();
-      const s = document.getElementById('clock-sync');
-      if (s) s.textContent = 'ดึงข้อมูลไม่สำเร็จ จะลองใหม่อีกครั้งใน 5 นาที';
-    });
+    .catch(() => { showError(); setSync('ดึงข้อมูลไม่สำเร็จ จะลองใหม่ใน 5 นาที'); });
   load();
   setInterval(load, 5 * 60 * 1000);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) load(); });
 })();
 </script>
-
 </body>
 </html>
