@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12",
+ "updated": "2026-12-22",
  "sites": [
   {
    "site_id": "kyd",
@@ -284,6 +284,22 @@
    "price_per_liter": null,
    "amount_baht": null,
    "reported_by": "พี่ต้น"
+  },
+  {
+   "seq": 17,
+   "date": "2026-12-22",
+   "as_of": "2026-12-22",
+   "site_id": "cti",
+   "site_name": "ศูนย์ฯ จันทบุรี",
+   "kind": "ซื้อ",
+   "detail": "ซื้อ 515.86 ล. ราคา 38.77 บาท/ล. รวม 20,000 บาท",
+   "liters": 515.86,
+   "in_tank": null,
+   "reserve": 1415.86,
+   "total": 1415.86,
+   "price_per_liter": 38.77,
+   "amount_baht": 20000,
+   "reported_by": "noter"
   }
  ],
  "maintenance": {
